@@ -1,0 +1,28 @@
+---
+description: Java OOP for the settlement domain
+globs: "**/*.java"
+alwaysApply: false
+---
+
+# Java and OOP
+
+Java 21. Records for outcomes, bus messages, and HTTP bodies. `Bet` is a class because its status changes.
+
+Only `Bet` changes bet status. No setter for `status` or `result`. `settle` is a no-op when the bet is already settled, and it must not replace `WON` with `LOST`.
+
+Match open bets by event id. Win or loss is `bet` winner versus outcome winner, inside `Bet`, as written in `docs/design.md`.
+
+Bet amount is `BigDecimal`. Do not use `double` for money.
+
+Validate HTTP and message payloads at the edge. Domain methods still refuse an illegal transition.
+
+Comments capture an invariant the code cannot show (redelivery, commit-and-skip). Do not restate method names. No javadoc on accessors, constructors, or tests.
+
+```java
+// Bad: caller assigns the outcome
+bet.setStatus(Status.SETTLED);
+bet.setResult(Result.WON);
+
+// Good: the bet owns the comparison
+bet.settle(outcome.eventWinnerId());
+```

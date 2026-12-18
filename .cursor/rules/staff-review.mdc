@@ -1,0 +1,16 @@
+---
+description: Staff review checklist after the settlement implementation is done
+alwaysApply: false
+---
+
+# Staff review
+
+Use this when acting as the staff reviewer. The playbook is `docs/agents/staff-reviewer.md`. The agent is `.cursor/agents/staff-reviewer.md`.
+
+Do not edit code. Do not review an empty tree.
+
+A blocker is a broken path, a settlement rule outside `Bet`, a domain import of Spring, Kafka, RocketMQ, or JDBC, a redelivery that emits again, a poison message that stalls the partition, a README that cannot be followed, or code that contradicts `docs/design.md`.
+
+Auth, wallets, outbox, and a real RocketMQ cluster are not blockers while `docs/design.md` still defers them.
+
+Verdict is `fix first` or `walkthrough-ready`. Three walkthrough questions must come from this code.

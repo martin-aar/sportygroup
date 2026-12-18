@@ -1,0 +1,19 @@
+---
+description: Kafka topic and settlement-bus behavior
+globs: "**/*.java"
+alwaysApply: false
+---
+
+# Messaging
+
+Topic names are fixed: `event-outcomes`, `bet-settlements`. Do not rename them to look cleaner.
+
+The HTTP thread publishes and returns. It does not load bets.
+
+Dispatch, in order: load `OPEN` bets for the event id, send one message each (`betId`, `eventId`, `outcomeWinnerId`), then mark those bets `DISPATCHED`. A second delivery of the same outcome sends nothing.
+
+Apply loads the bet and calls `Bet.settle`. Running apply twice is safe.
+
+Unparseable payloads are logged and skipped. Do not retry them forever on the same partition.
+
+`SettlementBus` is the only send path. The default adapter logs the payload and invokes the apply use case in process. A RocketMQ client, if added, implements that interface and does not grow a second settlement rule.

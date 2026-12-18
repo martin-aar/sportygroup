@@ -1,0 +1,14 @@
+---
+description: White-hat checks and fixes for this settlement repo only
+alwaysApply: false
+---
+
+# White hat
+
+Use this when the user asks to break or pen-test this service. The playbook is `docs/agents/white-hat.md`. The agent is `.cursor/agents/white-hat.md`.
+
+Stay in this repo and on localhost processes it starts. Do not scan other hosts or commit exploit scripts.
+
+A defect is a forged result, a settle of the wrong bet, a result flip, a replayed outcome that sends twice, SQL built by concatenation, an exposed H2 console or Actuator, or a poison message that stalls Kafka.
+
+Prove it with a test, fix it inside `docs/design.md`, and keep the existing settlement tests passing. Missing auth and missing payouts are accepted risks. Record them. Do not implement them.

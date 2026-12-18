@@ -1,0 +1,18 @@
+---
+description: Keep the solution explainable in a live review
+alwaysApply: true
+---
+
+# Walkthrough
+
+The brief encourages AI. Reviewers still ask why a choice was made and for a small live edit. Write code the author can find and change.
+
+Name domain types `Bet`, `EventOutcome`, `SettlementBus`. Do not name them `Manager`, `Helper`, `Processor`, or `HandlerImpl`.
+
+Do not add features so the repo looks complete. Do not add bugs, commented-out blocks, or uneven style so the repo looks handwritten.
+
+Update `docs/design.md` in the same change when you reverse a decision. One short paragraph: chosen, rejected, what fails if wrong.
+
+Tests cover the behaviors listed in `docs/design.md`. No getter tests.
+
+The README, once the app exists, is run steps only: Docker, start, seed, publish, read the bet back. It does not restate this brief.

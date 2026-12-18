@@ -1,0 +1,14 @@
+---
+description: Stay inside the settlement-assignment brief
+alwaysApply: true
+---
+
+# Assignment scope
+
+Build only the path in `docs/assignment.md`. Expected effort is about 90 minutes. Finish the slice you start.
+
+In scope: `POST /event-outcomes` onto Kafka topic `event-outcomes`, a consumer that loads open bets by event id, a send to `bet-settlements`, and a consumer that settles those bets. H2 in memory. A `SettlementBus` mock may log and deliver in process.
+
+Out of scope: auth, wallets, odds, payouts, CQRS, transactional outbox, dead-letter topics, metrics, OpenAPI portals, ArchUnit, a second service, RocketMQ in Docker unless `docs/design.md` is updated first.
+
+When the spec is silent, follow `docs/design.md`. If that file is silent too, choose the smallest correct behavior and add the reason there.

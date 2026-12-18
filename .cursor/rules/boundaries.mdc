@@ -1,0 +1,25 @@
+---
+description: Package boundaries in the settlement service
+globs: "**/*.java"
+alwaysApply: false
+---
+
+# Boundaries
+
+Root package `com.sporty.settlement`.
+
+- `api` — HTTP only. Calls a use case. Does not settle and does not touch JDBC.
+- `domain` — `Bet`, outcome, result. No imports from Spring, Kafka, RocketMQ, or JDBC.
+- `application` — publish outcome, dispatch settlements, apply settlement. No topic names and no SQL.
+- `messaging` — Kafka listener and producer, `SettlementBus`.
+- `persistence` — H2 mapping. Maps rows to `Bet`. Does not decide win or loss.
+
+Three use cases stay separate: publish, dispatch, apply. A listener that both queries bets and sets `WON` has collapsed them.
+
+```java
+// Bad: domain coupled to the broker
+public void settle(ConsumerRecord<String, String> record) { ... }
+
+// Good: listener parses, use case decides
+applySettlement.execute(message);
+```
